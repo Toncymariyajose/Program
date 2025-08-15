@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sum of Array</title>
+</head>
+<body>
+<h2>Enter numbers separated by commas:</h2>
+<input type="text" id="numberInput" placeholder="e.g. 1,2,3,4,5" />
+<button onclick="calculateSum()">Calculate Sum</button>
+<h3>Result:</h3>
+<div id="result"></div>
+<script>
+  function sumArray(numbers) {
+    let sum = 0;
+    for (let i = 0; i < numbers.length; i++) {
+      sum += numbers[i];
+    }
+    return sum;
+  }
+  function calculateSum() {
+    const input = document.getElementById("numberInput").value;
+    const numberArray = input.split(',').map(Number);
+    if (numberArray.some(isNaN)) {
+      document.getElementById("result").innerText = "Please enter valid numbers.";
+      return;
+    }
+    const total = sumArray(numberArray);
+    document.getElementById("result").innerText = "Sum: " + total;
+  }
+</script>
+</body>
+</html>

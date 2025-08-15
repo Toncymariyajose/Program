@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>String Reverser</title>
+</head>
+<body>
+<h2>Reverse a String</h2>
+<input type="text" id="stringInput" placeholder="Enter a string" />
+<button onclick="reverseString()">Reverse</button>
+<h3>Reversed String:</h3>
+<div id="result"></div>
+<script>
+  function reverseText(str) {
+    return str.split('').reverse().join('');
+  }
+  function reverseString() {
+    const input = document.getElementById("stringInput").value;
+    if (input.trim() === "") {
+      document.getElementById("result").innerText = "Please enter a valid string.";
+      return;
+    }
+    const reversed = reverseText(input);
+    document.getElementById("result").innerText = reversed;
+  }
+</script>
+</body>
+</html>

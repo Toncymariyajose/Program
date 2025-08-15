@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Even or Odd Checker</title>
+</head>
+<body>
+<h2>Check if a Number is Even or Odd</h2>
+<input type="number" id="numberInput" placeholder="Enter a number" />
+<button onclick="checkEvenOrOdd()">Check</button>
+<h3>Result:</h3>
+<div id="result"></div>
+<script>
+  function isEven(number) {
+    return number % 2 === 0;
+  }
+  function checkEvenOrOdd() {
+    const input = document.getElementById("numberInput").value;
+    const num = Number(input);
+    if (isNaN(num)) {
+      document.getElementById("result").innerText = "Please enter a valid number.";
+      return;
+    }
+    if (isEven(num)) {
+      document.getElementById("result").innerText = num + " is Even.";
+    } else {
+      document.getElementById("result").innerText = num + " is Odd.";
+    }
+  }
+</script>
+</body>
+</html>

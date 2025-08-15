@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Merge Arrays</title>
+</head>
+<body>
+<h2>Merge Two Arrays Using Spread Operator</h2>
+<input type="text" id="arrayA" placeholder="Enter array A (e.g. 1,2)">
+<br><br>
+<input type="text" id="arrayB" placeholder="Enter array B (e.g. 3,4)">
+<br><br>
+<button onclick="mergeArrays()">Merge Arrays</button>
+<h3>Merged Result:</h3>
+<div id="result"></div>
+<script>
+  function mergeArrays() {
+    const inputA = document.getElementById("arrayA").value;
+    const inputB = document.getElementById("arrayB").value;
+    const a = inputA.split(',').map(Number);
+    const b = inputB.split(',').map(Number);
+    if (a.some(isNaN) || b.some(isNaN)) {
+      document.getElementById("result").innerText = "Please enter valid numbers separated by commas.";
+      return;
+    }
+    const merged = [...a, ...b];
+    document.getElementById("result").innerText = "Merged Array: [" + merged.join(", ") + "]";
+  }
+</script>
+</body>
+</html>
